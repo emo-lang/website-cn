@@ -47,21 +47,19 @@ templ Index(siteVersion string) {
 			}
 			.hero-question .question {
 				margin: -6.4rem 0px 0px 0px;
-				font-size: clamp(2.6rem, 9vw, 6.5rem);
+				font-size: clamp(1.7rem, 5.4vw, 3.8rem);
 				font-weight: 800;
 				line-height: 1.15;
 				letter-spacing: -0.03em;
 				text-wrap: balance;
 			}
-			.hero-question .question .emo {
-				display: inline-block;
-				padding: 0 0.18em;
-				margin: 0 0.08em;
-				border-radius: 0.14em;
-				background: var(--brand);
-				color: var(--brand-ink);
-				transform: rotate(-2deg);
+			.hero-question .question .line { display: block; white-space: nowrap; }
+			.hero-question .question .lang {
+				font-family: var(--mono);
+				font-weight: 700;
+				color: var(--brand-strong);
 			}
+			.hero-question .question .sep { color: var(--muted); font-weight: 400; }
 			.hero-question .scroll-hint {
 				position: absolute;
 				left: 50%;
@@ -218,7 +216,10 @@ templ Index(siteVersion string) {
 
 		<main>
 			<section class="hero-question">
-				<h1 class="question">今天你 <span class="emo">Emo</span> 了没?</h1>
+				<h1 class="question">
+					<span class="line"><span class="lang">Go</span> 的简洁<span class="sep">、</span><span class="lang">C</span> 的速度</span>
+					<span class="line"><span class="lang">Ruby</span> 的优雅</span>
+				</h1>
 				<a class="scroll-hint" href="#intro">
 					向下滚动，认识 Emo
 					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">

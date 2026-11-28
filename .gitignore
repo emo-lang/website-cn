@@ -19,3 +19,4 @@
 app/views/home/samples/*/.emo-build
 
 schema.json
+.commandcode/

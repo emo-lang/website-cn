@@ -47,7 +47,7 @@ func TestIndexActionRendersHomePage(t *testing.T) {
 	w := serve(t, "/", IndexAction)
 	assertBodyContains(t, w,
 		"<title>Emo — 语法简洁 · 显式定义 · 符合直觉的国产系统级编程语言</title>",
-		"今天你 <span class=\"emo\">Emo</span> 了没?",
+		"的简洁",
 		"一门语言，七个目标",
 		"typescript",
 		"riscv64",
