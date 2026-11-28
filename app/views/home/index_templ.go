@@ -13,73 +13,6 @@ import (
 	"github.com/emo-lang/website-cn/app/views/layouts"
 )
 
-const heroSample = `// 这是一行注释
-class User {
-  def init(age Int64) {
-    self.age = age
-  }
-
-  def adult?() Bool {
-    return self.age >= 18
-  }
-}
-
-const fuxi = User.new(age: 128)
-
-emo Company {
-	def can_hire?(u User) Bool {
-		return u.adult?()
-	}
-}
-
-const can_hire = Company.can_hire?(fuxi)
-var result = if can_hire { "能啊" } else { "肯定不行" }
-
-println("这人能要吗？${result}")
-`
-
-const concurrencySample = `// 三个进程, 一条消息链
-def feed(wh Pid, i Int64) Int64 {
-  if i > 3 {
-    wh <- "done"
-    return 0
-  }
-  wh <- (i, i)
-  return feed(wh, i + 1)
-}
-
-const rep = do reporter.run(0, self_pid())
-const wh = do warehouse.run(rep)
-feed(wh, 1)
-
-receive {
-  (who, handled) -> { println("处理了 ${handled} 个订单") }
-}`
-
-const interfaceSample = `// 接口属于调用方: 形状匹配即满足, 无需 implements
-interface Greeter {
-  def greet() String
-}
-
-class Machine {
-  def greet() String {
-    return "[beep] 你好"
-  }
-}
-
-class Friend {
-  def greet() String {
-    return "很高兴见到你"
-  }
-}
-
-def welcome(g Greeter) String {
-  if g.is(Machine) {
-    return "一台机器说: ${g.greet()}"
-  }
-  return "一位朋友说: ${g.greet()}"
-}`
-
 const uiSample = `// 没有模板语言 —— UI 就是普通的 Emo 代码
 page(title: "首页") {
   navbar() {
@@ -108,7 +41,7 @@ def kernel_main() {
   poke(uart_data_addr, status)
 }`
 
-func Index() templ.Component {
+func Index(siteVersion string) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
@@ -141,7 +74,7 @@ func Index() templ.Component {
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<style>\n\t\t\t.hero-question {\n\t\t\t\tmin-height: calc(100svh - 3.5rem);\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: center;\n\t\t\t\tgap: 3.5rem;\n\t\t\t\tpadding: 3rem 1.5rem;\n\t\t\t\ttext-align: center;\n\t\t\t}\n\t\t\t.hero-question .question {\n\t\t\t\tmargin: 0;\n\t\t\t\tfont-size: clamp(2.6rem, 9vw, 6.5rem);\n\t\t\t\tfont-weight: 800;\n\t\t\t\tline-height: 1.15;\n\t\t\t\tletter-spacing: -0.03em;\n\t\t\t\ttext-wrap: balance;\n\t\t\t}\n\t\t\t.hero-question .question .emo {\n\t\t\t\tdisplay: inline-block;\n\t\t\t\tpadding: 0 0.18em;\n\t\t\t\tmargin: 0 0.08em;\n\t\t\t\tborder-radius: 0.14em;\n\t\t\t\tbackground: var(--brand);\n\t\t\t\tcolor: var(--brand-ink);\n\t\t\t\ttransform: rotate(-2deg);\n\t\t\t}\n\t\t\t.hero-question .scroll-hint {\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: 0.4rem;\n\t\t\t\tcolor: var(--muted);\n\t\t\t\tfont-size: 0.85rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\tletter-spacing: 0.1em;\n\t\t\t}\n\t\t\t.hero-question .scroll-hint:hover { color: var(--text); text-decoration: none; }\n\t\t\t.hero-question .scroll-hint svg { animation: nudge 1.8s ease-in-out infinite; }\n\t\t\t@keyframes nudge {\n\t\t\t\t0%, 100% { transform: translateY(0); }\n\t\t\t\t50% { transform: translateY(6px); }\n\t\t\t}\n\t\t\t@media (prefers-reduced-motion: reduce) {\n\t\t\t\t.hero-question .scroll-hint svg { animation: none; }\n\t\t\t}\n\n\t\t\t.hero {\n\t\t\t\tdisplay: grid;\n\t\t\t\tgrid-template-columns: max-content minmax(0, 1fr);\n\t\t\t\talign-items: center;\n\t\t\t\tgap: 6rem;\n\t\t\t\tmax-width: 80rem;\n\t\t\t\tmargin: 0 auto;\n\t\t\t\tpadding: 4.5rem 1.5rem 5.5rem;\n\t\t\t}\n\t\t\t@media (max-width: 959px) {\n\t\t\t\t.hero { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 3.5rem 1.5rem; }\n\t\t\t}\n\t\t\t.hero-logo { width: 72px; height: 72px; border-radius: 18px; }\n\t\t\t.hero-copy { display: flex; flex-direction: column; align-self: stretch; }\n\t\t\t.hero h2 { margin: 1.25rem 0 0.5rem; font-size: 3.25rem; line-height: 1.1; letter-spacing: -0.02em; }\n\t\t\t.hero .tagline {\n\t\t\t\tdisplay: flex; align-items: center; gap: 0.7rem;\n\t\t\t\tmargin: 0.25rem 0 0.75rem; font-size: 1.2rem; font-weight: 600; letter-spacing: 0.01em;\n\t\t\t}\n\t\t\t.hero .tagline i { color: var(--brand); font-style: normal; font-weight: 700; }\n\t\t\t.hero .release-note {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tflex-wrap: wrap;\n\t\t\t\tgap: 0.7rem;\n\t\t\t\tmargin: auto 0 0;\n\t\t\t\tpadding-top: 1.25rem;\n\t\t\t\tmax-width: 30rem;\n\t\t\t\tcolor: var(--muted);\n\t\t\t\tfont-size: 0.85rem;\n\t\t\t\tletter-spacing: 0.03em;\n\t\t\t}\n\t\t\t.hero .release-note .soft { color: color-mix(in srgb, var(--muted) 70%, transparent); }\n\t\t\t.hero .release-note .pill {\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: 0.4rem;\n\t\t\t\tpadding: 0.16rem 0.7rem 0.16rem 0.55rem;\n\t\t\t\tborder: 1px solid var(--border);\n\t\t\t\tborder-radius: 1rem;\n\t\t\t\tbackground: var(--surface);\n\t\t\t\tbox-shadow: var(--shadow);\n\t\t\t\tcolor: var(--text);\n\t\t\t\tfont-size: 0.78rem;\n\t\t\t\tfont-weight: 700;\n\t\t\t\tletter-spacing: 0.01em;\n\t\t\t}\n\t\t\t.hero .release-note .pill .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--brand); }\n\t\t\t.hero .sub { margin: 0; max-width: 30rem; color: var(--muted); font-size: 1.02rem; }\n\t\t\t.hero-actions { margin-top: 2.25rem; display: flex; gap: 1.25rem; flex-wrap: wrap; }\n\t\t\t.hero-code { width: 36rem; max-width: 100%; margin-left: auto; }\n\t\t\t.hero-code .emo-code { max-height: 34rem; overflow-y: auto; scrollbar-width: thin; }\n\n\t\t\t.targets { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }\n\t\t\t.target-chip {\n\t\t\t\tdisplay: inline-flex; align-items: center; gap: 0.5rem;\n\t\t\t\tpadding: 0.5rem 1rem;\n\t\t\t\tbackground: var(--surface); border: 1px solid var(--border); border-radius: 2rem;\n\t\t\t\tfont-size: 0.88rem; font-weight: 600; box-shadow: var(--shadow);\n\t\t\t}\n\t\t\t.target-chip .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--brand); }\n\t\t\t.target-chip small { color: var(--muted); font-weight: 400; }\n\n\t\t\t.cta-band { text-align: center; }\n\t\t\t.cta-band h2 { margin: 0 0 0.8rem; font-size: clamp(1.6rem, 3.5vw, 2.1rem); letter-spacing: -0.02em; }\n\t\t\t.cta-band p { margin: 0 auto 2rem; max-width: 36rem; color: var(--muted); }\n\t\t\t.cta-band .hero-actions { justify-content: center; margin-top: 0; }\n\t\t\t.eyebrow .badge {\n\t\t\t\tdisplay: inline-block;\n\t\t\t\tmargin-left: 0.55rem;\n\t\t\t\tpadding: 0.12rem 0.6rem;\n\t\t\t\tborder: 1px solid var(--brand);\n\t\t\t\tborder-radius: 1rem;\n\t\t\t\tfont-size: 0.7rem;\n\t\t\t\tletter-spacing: 0.08em;\n\t\t\t\tvertical-align: 0.12em;\n\t\t\t}\n\t\t</style> ")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<style>\n\t\t\t.hero-question {\n\t\t\t\tposition: relative;\n\t\t\t\tmin-height: calc(100svh - 3.5rem);\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tjustify-content: center;\n\t\t\t\tpadding: 3rem 1.5rem;\n\t\t\t\ttext-align: center;\n\t\t\t}\n\t\t\t.hero-question .question {\n\t\t\t\tmargin: -6.4rem 0px 0px 0px;\n\t\t\t\tfont-size: clamp(1.7rem, 5.4vw, 3.8rem);\n\t\t\t\tfont-weight: 800;\n\t\t\t\tline-height: 1.15;\n\t\t\t\tletter-spacing: -0.03em;\n\t\t\t\ttext-wrap: balance;\n\t\t\t}\n\t\t\t.hero-question .question .line { display: block; white-space: nowrap; }\n\t\t\t.hero-question .question .lang {\n\t\t\t\tfont-family: var(--mono);\n\t\t\t\tfont-weight: 700;\n\t\t\t\tcolor: var(--brand-strong);\n\t\t\t}\n\t\t\t.hero-question .question .sep { color: var(--muted); font-weight: 400; }\n\t\t\t.hero-question .scroll-hint {\n\t\t\t\tposition: absolute;\n\t\t\t\tleft: 50%;\n\t\t\t\tbottom: 2rem;\n\t\t\t\ttransform: translateX(-50%);\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\tflex-direction: column;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: 0.4rem;\n\t\t\t\tcolor: var(--muted);\n\t\t\t\tfont-size: 0.85rem;\n\t\t\t\tfont-weight: 600;\n\t\t\t\tletter-spacing: 0.1em;\n\t\t\t\twhite-space: nowrap;\n\t\t\t}\n\t\t\t.hero-question .scroll-hint:hover { color: var(--text); text-decoration: none; }\n\t\t\t.hero-question .scroll-hint svg { animation: nudge 1.8s ease-in-out infinite; }\n\t\t\t@keyframes nudge {\n\t\t\t\t0%, 100% { transform: translateY(0); }\n\t\t\t\t50% { transform: translateY(6px); }\n\t\t\t}\n\t\t\t@media (prefers-reduced-motion: reduce) {\n\t\t\t\t.hero-question .scroll-hint svg { animation: none; }\n\t\t\t}\n\n\t\t\t.hero {\n\t\t\t\tdisplay: grid;\n\t\t\t\tgrid-template-columns: max-content minmax(0, 1fr);\n\t\t\t\talign-items: center;\n\t\t\t\tgap: 6rem;\n\t\t\t\tmax-width: 80rem;\n\t\t\t\tmargin: 0 auto;\n\t\t\t\tpadding: 3rem 1.5rem;\n\t\t\t}\n\t\t\t@media (min-width: 960px) {\n\t\t\t\t/* The intro is the second screen: when anchored to, it must fit the viewport whole,\n\t\t\t\t   including the release note pinned to the bottom of the copy column. */\n\t\t\t\t.hero { min-height: calc(100svh - 5rem); }\n\t\t\t}\n\t\t\t@media (max-width: 959px) {\n\t\t\t\t.hero { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 3.5rem 1.5rem; }\n\t\t\t}\n\t\t\t.hero-logo { width: 72px; height: 72px; border-radius: 18px; }\n\t\t\t.hero-copy { display: flex; flex-direction: column; align-self: stretch; }\n\t\t\t.hero h2 { margin: 1.25rem 0 0.5rem; font-size: 3.25rem; line-height: 1.1; letter-spacing: -0.02em; }\n\t\t\t.hero .tagline {\n\t\t\t\tdisplay: flex; align-items: center; gap: 0.7rem;\n\t\t\t\tmargin: 0.25rem 0 0.75rem; font-size: 1.2rem; font-weight: 600; letter-spacing: 0.01em;\n\t\t\t}\n\t\t\t.hero .tagline i { color: var(--brand); font-style: normal; font-weight: 700; }\n\t\t\t.hero .release-note {\n\t\t\t\tdisplay: flex;\n\t\t\t\talign-items: center;\n\t\t\t\tflex-wrap: wrap;\n\t\t\t\tgap: 0.7rem;\n\t\t\t\tmargin: auto 0 0;\n\t\t\t\tpadding-top: 1.25rem;\n\t\t\t\tmax-width: 30rem;\n\t\t\t\tcolor: var(--muted);\n\t\t\t\tfont-size: 0.85rem;\n\t\t\t\tletter-spacing: 0.03em;\n\t\t\t}\n\t\t\t.hero .release-note .soft { color: color-mix(in srgb, var(--muted) 70%, transparent); }\n\t\t\t.hero .release-note .pill {\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: 0.4rem;\n\t\t\t\tpadding: 0.16rem 0.7rem 0.16rem 0.55rem;\n\t\t\t\tborder: 1px solid var(--border);\n\t\t\t\tborder-radius: 1rem;\n\t\t\t\tbackground: var(--surface);\n\t\t\t\tbox-shadow: var(--shadow);\n\t\t\t\tcolor: var(--text);\n\t\t\t\tfont-size: 0.78rem;\n\t\t\t\tfont-weight: 700;\n\t\t\t\tletter-spacing: 0.01em;\n\t\t\t}\n\t\t\t.hero .release-note .pill .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--brand); }\n\t\t\t.hero .sub { margin: 0; max-width: 30rem; color: var(--muted); font-size: 1.02rem; }\n\t\t\t.hero-actions { margin-top: 2.25rem; display: flex; gap: 1.25rem; flex-wrap: wrap; }\n\t\t\t.hero-code { width: 36rem; max-width: 100%; margin-left: auto; }\n\t\t\t.hero-code .emo-code { max-height: 34rem; overflow-y: auto; scrollbar-width: thin; }\n\t\t\t@media (min-width: 960px) {\n\t\t\t\t.hero-code .emo-code { max-height: min(34rem, calc(100svh - 14rem)); }\n\t\t\t}\n\n\t\t\t.targets { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }\n\t\t\t.target-chip {\n\t\t\t\tdisplay: inline-flex; align-items: center; gap: 0.5rem;\n\t\t\t\tpadding: 0.5rem 1rem;\n\t\t\t\tbackground: var(--surface); border: 1px solid var(--border); border-radius: 2rem;\n\t\t\t\tfont-size: 0.88rem; font-weight: 600; box-shadow: var(--shadow);\n\t\t\t\tcursor: pointer;\n\t\t\t\ttransition: border-color 0.15s ease;\n\t\t\t}\n\t\t\t.target-chip:hover { border-color: var(--brand); }\n\t\t\t.target-chip .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--brand); }\n\t\t\t.target-chip .name { font-family: var(--mono); font-weight: 700; }\n\t\t\t.target-chip small { color: var(--muted); font-weight: 400; }\n\n\t\t\t.cta-band { text-align: center; }\n\t\t\t.cta-band h2 { margin: 0 0 0.8rem; font-size: clamp(1.6rem, 3.5vw, 2.1rem); letter-spacing: -0.02em; }\n\t\t\t.cta-band p { margin: 0 auto 2rem; max-width: 36rem; color: var(--muted); }\n\t\t\t.install-cmd {\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: 0.9rem;\n\t\t\t\tpadding: 0.55rem 0.7rem 0.55rem 1.1rem;\n\t\t\t\tmax-width: 100%;\n\t\t\t\tborder: 1px solid var(--border);\n\t\t\t\tborder-radius: 0.6rem;\n\t\t\t\ttext-align: left;\n\t\t\t\tfont-size: 0.69rem;\n\t\t\t}\n\t\t\t.install-cmd code {\n\t\t\t\tmin-width: 0;\n\t\t\t\toverflow-x: auto;\n\t\t\t\tfont-family: var(--mono);\n\t\t\t\tfont-size: 1em;\n\t\t\t\twhite-space: nowrap;\n\t\t\t\tscrollbar-width: thin;\n\t\t\t\tbackground: none !important;\n\t\t\t}\n\t\t\t.install-copy {\n\t\t\t\tflex: none;\n\t\t\t\tpadding: 0.3rem 0.8rem;\n\t\t\t\tborder: 1px solid var(--border);\n\t\t\t\tborder-radius: 1rem;\n\t\t\t\tbackground: transparent;\n\t\t\t\tcolor: var(--text);\n\t\t\t\tfont-family: var(--mono);\n\t\t\t\tfont-size: 0.85em;\n\t\t\t\tcursor: pointer;\n\t\t\t\ttransition: color 0.15s ease, border-color 0.15s ease;\n\t\t\t}\n\t\t\t.install-copy:hover { border-color: var(--brand); }\n\t\t\t.install-copy.copied { color: var(--brand); border-color: var(--brand); }\n\t\t\t.cta-band .install-cmd { margin: 0 auto 2rem; }\n\t\t\t.hero .release-note .install-cmd { gap: 0.7rem; padding: 0.4rem 0.55rem 0.4rem 0.85rem; font-size: 0.6rem; }\n\t\t\t.cta-band .hero-actions { justify-content: center; margin-top: 0; }\n\t\t\t.eyebrow .badge {\n\t\t\t\tdisplay: inline-block;\n\t\t\t\tmargin-left: 0.55rem;\n\t\t\t\tpadding: 0.12rem 0.6rem;\n\t\t\t\tborder: 1px solid var(--brand);\n\t\t\t\tborder-radius: 1rem;\n\t\t\t\tfont-size: 0.7rem;\n\t\t\t\tletter-spacing: 0.08em;\n\t\t\t\tvertical-align: 0.12em;\n\t\t\t}\n\t\t</style> ")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -149,45 +82,45 @@ func Index() templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<main><section class=\"hero-question\"><h1 class=\"question\">今天你 <span class=\"emo\">Emo</span> 了没?</h1><a class=\"scroll-hint\" href=\"#intro\">向下滚动，认识 Emo <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M12 4v14m0 0l-6-6m6 6l6-6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></a></section><section class=\"hero\" id=\"intro\"><div class=\"hero-copy\"><img class=\"hero-logo\" src=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<main><section class=\"hero-question\"><h1 class=\"question\"><span class=\"line\"><span class=\"lang\">Go</span> 的简洁<span class=\"sep\">、</span><span class=\"lang\">C</span> 的速度</span> <span class=\"line\"><span class=\"lang\">Ruby</span> 的优雅</span></h1><a class=\"scroll-hint\" href=\"#intro\">向下滚动，认识 Emo <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M12 4v14m0 0l-6-6m6 6l6-6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></a></section><section class=\"hero\" id=\"intro\"><div class=\"hero-copy\"><img class=\"hero-logo\" src=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var3 string
 			templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.ResolveAttributeValue(layouts.PublicURL("logo.png"))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `home/index.templ`, Line: 247, Col: 63}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `home/index.templ`, Line: 233, Col: 63}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var3)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "\" alt=\"Emo logo\" width=\"72\" height=\"72\"><h2>Emo</h2><p class=\"tagline\"><span>语法简洁</span><i>·</i><span>显式定义</span><i>·</i><span>符合直觉</span></p><p class=\"sub\">一门国产系统级编程语言。从原生可执行文件到 WebAssembly， 从 BEAM 虚拟机到裸机内核 —— 一门语言，贯通整个系统栈。</p><div class=\"hero-actions\"><a class=\"button primary\" href=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "\" alt=\"Emo logo\" width=\"72\" height=\"72\"><h2>Emo</h2><p class=\"tagline\"><span>语法简洁</span><i>·</i><span>显式定义</span><i>·</i><span>符合直觉</span></p><p class=\"sub\">一门国产系统级编程语言。从原生可执行文件到 WebAssembly， 从 BEAM 虚拟机到裸机内核 —— 一门语言，贯通整个系统栈。</p><p class=\"release-note\"><span class=\"pill\"><span class=\"dot\"></span>当前版本：")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			var templ_7745c5c3_Var4 templ.SafeURL
-			templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinURLErrs(layouts.Href("/quickstart"))
+			var templ_7745c5c3_Var4 string
+			templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(siteVersion)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `home/index.templ`, Line: 255, Col: 67}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `home/index.templ`, Line: 241, Col: 79}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "\">快速上手</a> <a class=\"button\" href=\"https://github.com/emo-lang/emo\" target=\"_blank\" rel=\"noreferrer\">GitHub 仓库</a></div><p class=\"release-note\"><span class=\"pill\"><span class=\"dot\"></span>当前版本：v1.0.0</span> <span class=\"\">冬至(2026)</span> <span class=\"soft\">「立冬，十月节。冬，终也，万物收藏也。」</span></p></div><div class=\"hero-code\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</span> <span class=\"\">「云中谁寄锦书来？雁字回时，月满西楼」</span> <span class=\"install-cmd\"><code>curl -fsSL https://www.emo-lang.cn/cdn/install.sh | sh</code> <button class=\"install-copy\" type=\"button\" data-copy=\"curl -fsSL https://www.emo-lang.cn/cdn/install.sh | sh\" title=\"复制安装命令\" aria-label=\"复制安装命令\">复制</button></span></p></div><div class=\"hero-code\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = emocode.Terminal("main.emo", heroSample).Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = emocode.RunnableTerminal("main.emo", heroSample, layouts.PublicURL("demo/hero.wasm")).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</div></section><section class=\"section\" id=\"targets\"><div class=\"container\"><p class=\"eyebrow\">编译目标</p><div class=\"section-head\"><h2>一门语言，五个目标</h2><p>同一份 Emo 代码，可以编译到系统栈的每一层 —— 写应用、写服务、写前端，一直写到操作系统内核。</p></div><div class=\"targets\"><span class=\"target-chip\"><span class=\"dot\"></span>原生可执行文件 <small>单文件，免安装</small></span> <span class=\"target-chip\"><span class=\"dot\"></span>WebAssembly <small>浏览器与 WASI</small></span> <span class=\"target-chip\"><span class=\"dot\"></span>TypeScript <small>编译到其他语言</small></span> <span class=\"target-chip\"><span class=\"dot\"></span>BEAM 虚拟机 <small>Erlang 生态</small></span> <span class=\"target-chip\"><span class=\"dot\"></span>RISC-V 裸机<small>运行于 QEMU</small></span></div></div></section><section class=\"section\" id=\"highlights\"><div class=\"container\"><p class=\"eyebrow\">核心特色</p><div class=\"section-head\"><h2>为清晰而生</h2><p>Emo 汲取三十年开源编程语言的经验与教训，围绕三条原则设计：表达力强的语法、最少惊讶原则、多编译目标。</p></div><div class=\"feature-grid\"><div class=\"feature-card\"><h3><span class=\"glyph\">◆</span>明确的语法</h3><p>调用一定带括号，<code>return</code> 一定写出来，代码块只有一种形状。一切所见即所得，解析器与读者都不必猜测。</p></div><div class=\"feature-card\"><h3><span class=\"glyph\">◆</span>渐进式类型</h3><p>运行时动态类型，编译期静态检查。函数签名必写类型，其余交给推断；类型信息还会反哺原生代码的性能。</p></div><div class=\"feature-card\"><h3><span class=\"glyph\">◆</span>默认不可变</h3><p><code>const</code> / <code>var</code> 分层明确，类实例是值类型；长期可变状态只住在 <code>Box</code> 里，且永远不跨越进程边界。</p></div><div class=\"feature-card\"><h3><span class=\"glyph\">◆</span>Actor 并发</h3><p><code>do</code> 起进程，<code>&lt;-</code> 发消息，<code>receive</code> 收信箱。崩溃隔离与监管内建，无共享内存原语。</p></div><div class=\"feature-card\"><h3><span class=\"glyph\">◆</span>直接风格网络</h3><p>没有 <code>async</code>/<code>await</code>，没有函数染色。任何函数都能做 IO，调度器在 io_uring / kqueue / IOCP 之上切换进程。</p></div><div class=\"feature-card\"><h3><span class=\"glyph\">◆</span>结构化模块</h3><p>目录树即模块树：没有 <code>import</code> / <code>export</code>，路径即引用，<code>internal/</code> 的可见性由编译器强制。</p></div><div class=\"feature-card\"><h3><span class=\"glyph\">◆</span>自带包管理</h3><p><code>require</code> 引入依赖，精确版本 + MVS 解析，构建即安装；中心注册表支持私有部署。</p></div><div class=\"feature-card\"><h3><span class=\"glyph\">◆</span>配置即代码</h3><p>Emo 就是自己的配置语言：受限 Profile 保证终止、密封、无副作用，不再需要第二种 Schema 语言。</p></div><div class=\"feature-card\"><h3><span class=\"glyph\">◆</span>C 互操作</h3><p><code>foreign def</code> 一行声明即可链接 C 库；OCaml 5 实现，一流的 C FFI 直通原生后端。</p></div></div></div></section><section class=\"section\" id=\"concurrency\"><div class=\"container split\"><div><p class=\"eyebrow\">并发</p><h3>进程与消息传递，Actor 模型的嫡系</h3><p>Emo 的并发围绕进程与消息传递构建，直接映射 BEAM 进程； 原生后端则以 OCaml 5 effects 实现调度器 —— 与 Eio 同源的地基。</p><ul><li>消息传递是唯一核心原语，共享内存不在语义之内</li><li>尾调用有保证，递归就是收信循环的惯用形态</li><li>未处理的错误只杀死出错的进程，监管策略交给库</li></ul></div>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</div></section><section class=\"section\" id=\"targets\"><div class=\"container\"><p class=\"eyebrow\">编译目标</p><div class=\"section-head\"><h2>一门语言，七个目标</h2><p>同一份 Emo 代码，可以编译到系统栈的每一层 —— 写应用、写服务、写前端，一直写到操作系统内核。默认目标是 <code>c</code>，产出一个单文件原生可执行文件。</p></div><div class=\"targets\"><span class=\"target-chip\"><span class=\"dot\"></span><span class=\"name\">c</span> <small>默认目标 · 单文件原生可执行文件</small></span> <span class=\"target-chip\"><span class=\"dot\"></span><span class=\"name\">ocaml</span> <small>生成 OCaml，链接 OCaml 运行时</small></span> <span class=\"target-chip\"><span class=\"dot\"></span><span class=\"name\">typescript</span> <small>单个 .ts 文件，Node 直接运行</small></span> <span class=\"target-chip\"><span class=\"dot\"></span><span class=\"name\">browser</span> <small>浏览器 DOM，script 标签即运行</small></span> <span class=\"target-chip\"><span class=\"dot\"></span><span class=\"name\">wasm</span> <small>WasmGC 模块 + 可读 .wat</small></span> <span class=\"target-chip\"><span class=\"dot\"></span><span class=\"name\">beam</span> <small>Core Erlang 到 .beam，Erlang 生态</small></span> <span class=\"target-chip\"><span class=\"dot\"></span><span class=\"name\">riscv64</span> <small>裸机 ELF，QEMU 或真实硬件</small></span></div></div></section><section class=\"section\" id=\"highlights\"><div class=\"container\"><p class=\"eyebrow\">核心特色</p><div class=\"section-head\"><h2>为清晰而生</h2><p>Emo 汲取三十年开源编程语言的经验与教训，围绕三条原则设计：表达力强的语法、最少惊讶原则、多编译目标。</p></div><div class=\"feature-grid\"><div class=\"feature-card\"><h3><span class=\"glyph\">◆</span>明确的语法</h3><p>调用一定带括号，<code>return</code> 一定写出来，代码块只有一种形状。一切所见即所得，解析器与读者都不必猜测。</p></div><div class=\"feature-card\"><h3><span class=\"glyph\">◆</span>渐进式类型</h3><p>运行时动态类型，编译期静态检查。函数签名必写类型，其余交给推断；类型信息还会反哺原生代码的性能。</p></div><div class=\"feature-card\"><h3><span class=\"glyph\">◆</span>默认不可变</h3><p><code>const</code> / <code>var</code> 分层明确，类实例是值类型；长期可变状态只住在 <code>Box</code> 里，且永远不跨越进程边界。</p></div><div class=\"feature-card\"><h3><span class=\"glyph\">◆</span>Actor 并发</h3><p><code>do</code> 起进程，<code>&lt;-</code> 发消息，<code>receive</code> 收信箱。崩溃隔离与监管内建，无共享内存原语。</p></div><div class=\"feature-card\"><h3><span class=\"glyph\">◆</span>直接风格网络</h3><p>没有 <code>async</code>/<code>await</code>，没有函数染色。任何函数都能做 IO，调度器在 io_uring / kqueue / IOCP 之上切换进程。</p></div><div class=\"feature-card\"><h3><span class=\"glyph\">◆</span>结构化模块</h3><p>目录树即模块树：没有 <code>import</code> / <code>export</code>，路径即引用，<code>internal/</code> 的可见性由编译器强制。</p></div><div class=\"feature-card\"><h3><span class=\"glyph\">◆</span>自带包管理</h3><p><code>require</code> 引入依赖，精确版本 + MVS 解析，构建即安装；中心注册表支持私有部署。</p></div><div class=\"feature-card\"><h3><span class=\"glyph\">◆</span>配置即代码</h3><p>Emo 就是自己的配置语言：受限 Profile 保证终止、密封、无副作用，不再需要第二种 Schema 语言。</p></div><div class=\"feature-card\"><h3><span class=\"glyph\">◆</span>C 互操作</h3><p><code>foreign def</code> 一行声明即可链接 C 库；OCaml 5 实现，一流的 C FFI 直通原生后端。</p></div></div></div></section><section class=\"section\" id=\"concurrency\"><div class=\"container split\"><div><p class=\"eyebrow\">并发</p><h3>进程与消息传递，Actor 模型的嫡系</h3><p>Emo 的并发围绕进程与消息传递构建，直接映射 BEAM 进程； 原生后端则以 OCaml 5 effects 实现调度器 —— 与 Eio 同源的地基。</p><ul><li>消息传递是唯一核心原语，共享内存不在语义之内</li><li>尾调用有保证，递归就是收信循环的惯用形态</li><li>未处理的错误只杀死出错的进程，监管策略交给库</li></ul></div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = emocode.Terminal("pipeline.emo", concurrencySample).Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = emocode.RunnableTerminal("pipeline.emo", concurrencySample, layouts.PublicURL("demo/pipeline.wasm")).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -195,7 +128,7 @@ func Index() templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = emocode.Terminal("greeter.emo", interfaceSample).Render(ctx, templ_7745c5c3_Buffer)
+			templ_7745c5c3_Err = emocode.RunnableTerminal("greeter.emo", interfaceSample, layouts.PublicURL("demo/greeter.wasm")).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -215,33 +148,46 @@ func Index() templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<div><p class=\"eyebrow\">EmoOS <span class=\"badge\">规划中</span></p><h3>一门能写内核的语言</h3><p>Emo 的边界一直延伸到操作系统层：<code>RISC-V</code> 编译目标面向裸机， 无 OS、无 libc、无默认运行时，直接产出 QEMU 可引导镜像。</p><ul><li>分层核心库：内核代码只用零依赖的 <code>core</code></li><li>内存原语显式命名 —— 危险的操作看起来就危险</li><li>GC、分配器、调度器可替换；内核编译到 RISC-V，Shell 与应用留在原生目标 —— 一门语言贯通系统两侧</li></ul></div></div></section><section class=\"section\" id=\"cta\"><div class=\"container cta-band\"><h2>现在就开始用 Emo</h2><p>开源、MIT 协议、由 OCaml 5 实现的参考编译器。读一遍语言漫游，十分钟看懂整门语言。</p><div class=\"hero-actions\"><a class=\"button primary\" href=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "<div><p class=\"eyebrow\">EmoOS <span class=\"badge\">规划中</span></p><h3>一门能写内核的语言</h3><p>Emo 的边界一直延伸到操作系统层：<code>RISC-V</code> 编译目标面向裸机， 无 OS、无 libc、无默认运行时，直接产出 QEMU 可引导镜像。</p><ul><li>分层核心库：内核代码只用零依赖的 <code>core</code></li><li>内存原语显式命名 —— 危险的操作看起来就危险</li><li>GC、分配器、调度器可替换；内核编译到 RISC-V，Shell 与应用留在原生目标 —— 一门语言贯通系统两侧</li></ul></div></div></section><section class=\"section\" id=\"cta\"><div class=\"container cta-band\"><h2>现在就开始用 Emo</h2><p>开源、MIT 协议、由 OCaml 5 实现的参考编译器。一行命令装好 —— macOS 与 Linux，自动放置到 PATH。</p><div class=\"install-cmd\"><code>curl -fsSL https://www.emo-lang.cn/cdn/install.sh | sh</code> <button class=\"install-copy\" type=\"button\" data-copy=\"curl -fsSL https://www.emo-lang.cn/cdn/install.sh | sh\" title=\"复制安装命令\" aria-label=\"复制安装命令\">复制</button></div><div class=\"hero-actions\"><a class=\"button primary\" href=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var5 templ.SafeURL
-			templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinURLErrs(layouts.Href("/features"))
+			templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinURLErrs(layouts.Href("/quickstart"))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `home/index.templ`, Line: 415, Col: 64}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `home/index.templ`, Line: 406, Col: 66}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "\">语言特性</a> <a class=\"button\" href=\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "\">快速上手</a> <a class=\"button\" href=\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			var templ_7745c5c3_Var6 templ.SafeURL
 			templ_7745c5c3_Var6, templ_7745c5c3_Err = templ.JoinURLErrs(layouts.Href("/tour"))
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `home/index.templ`, Line: 416, Col: 52}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `home/index.templ`, Line: 407, Col: 52}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var6))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "\">语言漫游</a> <a class=\"button\" href=\"https://github.com/emo-lang/emo\" target=\"_blank\" rel=\"noreferrer\">GitHub 仓库</a></div></div></section></main>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 11, "\">语言漫游</a> <a class=\"button\" href=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var7 templ.SafeURL
+			templ_7745c5c3_Var7, templ_7745c5c3_Err = templ.JoinURLErrs(layouts.Href("/features"))
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `home/index.templ`, Line: 408, Col: 56}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var7))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 12, "\">重要特性</a></div></div></section><script>\n\t\t\t\t(function () {\n\t\t\t\t\tif (window.__emoInstallCopyInit) return;\n\t\t\t\t\twindow.__emoInstallCopyInit = true;\n\n\t\t\t\t\tfunction legacyCopy(text) {\n\t\t\t\t\t\tvar ta = document.createElement('textarea');\n\t\t\t\t\t\tta.value = text;\n\t\t\t\t\t\tta.setAttribute('readonly', '');\n\t\t\t\t\t\tta.style.position = 'fixed';\n\t\t\t\t\t\tta.style.opacity = '0';\n\t\t\t\t\t\tdocument.body.appendChild(ta);\n\t\t\t\t\t\tta.select();\n\t\t\t\t\t\ttry { document.execCommand('copy'); } catch (err) {}\n\t\t\t\t\t\tdocument.body.removeChild(ta);\n\t\t\t\t\t}\n\n\t\t\t\t\tdocument.addEventListener('click', function (e) {\n\t\t\t\t\t\tvar btn = e.target && e.target.closest ? e.target.closest('.install-copy') : null;\n\t\t\t\t\t\tif (!btn) return;\n\t\t\t\t\t\tvar text = btn.getAttribute('data-copy');\n\t\t\t\t\t\tif (!text) return;\n\t\t\t\t\t\tfunction done() {\n\t\t\t\t\t\t\tbtn.classList.add('copied');\n\t\t\t\t\t\t\tbtn.textContent = '已复制';\n\t\t\t\t\t\t\tclearTimeout(btn.__emoInstallTimer);\n\t\t\t\t\t\t\tbtn.__emoInstallTimer = setTimeout(function () {\n\t\t\t\t\t\t\t\tbtn.classList.remove('copied');\n\t\t\t\t\t\t\t\tbtn.textContent = '复制';\n\t\t\t\t\t\t\t}, 2000);\n\t\t\t\t\t\t}\n\t\t\t\t\t\tif (navigator.clipboard && navigator.clipboard.writeText) {\n\t\t\t\t\t\t\tnavigator.clipboard.writeText(text).then(\n\t\t\t\t\t\t\t\tdone,\n\t\t\t\t\t\t\t\tfunction () { legacyCopy(text); done(); }\n\t\t\t\t\t\t\t);\n\t\t\t\t\t\t} else {\n\t\t\t\t\t\t\tlegacyCopy(text);\n\t\t\t\t\t\t\tdone();\n\t\t\t\t\t\t}\n\t\t\t\t\t});\n\t\t\t\t})();\n\t\t\t</script></main>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -251,7 +197,7 @@ func Index() templ.Component {
 			}
 			return nil
 		})
-		templ_7745c5c3_Err = layouts.Base("Emo — 语法简洁 · 显式定义 · 符合直觉的国产系统级编程语言", "Emo 是一门国产通用系统级编程语言：渐进式类型、Actor 并发、直接风格网络，可编译到原生可执行文件、WebAssembly、TypeScript、BEAM 虚拟机与裸机。").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = layouts.Base("Emo — 语法简洁 · 显式定义 · 符合直觉的国产系统级编程语言", "Emo 是一门国产通用系统级编程语言：渐进式类型、Actor 并发、直接风格网络，可编译到 c、OCaml、TypeScript、浏览器、WebAssembly、BEAM 虚拟机与裸机共七个目标。").Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

@@ -7,6 +7,8 @@ import (
 	"testing"
 
 	"github.com/gin-gonic/gin"
+
+	"github.com/emo-lang/website-cn/app/version"
 )
 
 func serve(t *testing.T, path string, handler gin.HandlerFunc) *httptest.ResponseRecorder {
@@ -40,15 +42,20 @@ func assertBodyContains(t *testing.T, w *httptest.ResponseRecorder, wants ...str
 
 func TestIndexActionRendersHomePage(t *testing.T) {
 	gin.SetMode(gin.TestMode)
+	version.Set("v9.9.9")
 
 	w := serve(t, "/", IndexAction)
 	assertBodyContains(t, w,
 		"<title>Emo — 语法简洁 · 显式定义 · 符合直觉的国产系统级编程语言</title>",
-		"今天你 <span class=\"emo\">Emo</span> 了没?",
-		"一门语言，五个目标",
+		"的简洁",
+		"一门语言，七个目标",
+		"typescript",
+		"riscv64",
+		"当前版本：v9.9.9",
 		"Actor 并发",
 		"EmoUI",
 		"EmoOS",
+		"鲁ICP备2023024575号-26",
 	)
 }
 
@@ -57,9 +64,10 @@ func TestFeaturesActionRendersFeaturesPage(t *testing.T) {
 
 	w := serve(t, "/features", FeaturesAction)
 	assertBodyContains(t, w,
-		"<title>语言特性 — Emo</title>",
+		"<title>重要特性 — Emo</title>",
 		"目录树即模块树",
 		"渐进式",
+		"鲁ICP备2023024575号-26",
 	)
 }
 
@@ -71,6 +79,7 @@ func TestTourActionRendersTourPage(t *testing.T) {
 		"<title>语言漫游 — Emo</title>",
 		"绑定与字符串",
 		"进程：一条消息链",
+		"鲁ICP备2023024575号-26",
 	)
 }
 
@@ -82,5 +91,6 @@ func TestQuickstartActionRendersQuickstartPage(t *testing.T) {
 		"<title>快速上手 — Emo</title>",
 		"emo run hello.emo",
 		"emo build hello.emo -o hello",
+		"鲁ICP备2023024575号-26",
 	)
 }

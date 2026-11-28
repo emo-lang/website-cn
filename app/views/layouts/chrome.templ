@@ -11,15 +11,84 @@ templ Nav(active string) {
 				<img src={ utils.URLPrefix() + "/public/logo.png" } alt="Emo logo" width="24" height="24"/>
 				<span>Emo</span>
 			</a>
-			<nav class="nav-links" aria-label="主导航">
+			<button class="nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="site-nav-links">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+					<path d="M4 7h16M4 12h16M4 17h16"></path>
+				</svg>
+			</button>
+			<nav class="nav-links" id="site-nav-links" aria-label="主导航">
 				<a href={ href("/") } class={ templ.KV("active", active == "home") }>首页</a>
-				<a href={ href("/features") } class={ templ.KV("active", active == "features") }>语言特性</a>
-				<a href={ href("/tour") } class={ templ.KV("active", active == "tour") }>语言漫游</a>
 				<a href={ href("/quickstart") } class={ templ.KV("active", active == "quickstart") }>快速上手</a>
-				<a class="button small primary" href="https://github.com/emo-lang/emo" target="_blank" rel="noreferrer">GitHub</a>
+				<a href={ href("/tour") } class={ templ.KV("active", active == "tour") }>语言漫游</a>
+				<a href={ href("/features") } class={ templ.KV("active", active == "features") }>重要特性</a>
+				<a href="https://docs.emo-lang.cn/zh/" target="_blank" rel="noreferrer">详细文档</a>
+				<div class="nav-actions">
+					<button class="theme-toggle" type="button" aria-label="切换浅色/深色主题" title="切换浅色/深色主题">
+						<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+						</svg>
+						<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<circle cx="12" cy="12" r="5"></circle>
+							<path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+						</svg>
+					</button>
+					<a class="button small primary" href="https://github.com/emo-lang/emo" target="_blank" rel="noreferrer">GitHub</a>
+				</div>
 			</nav>
 		</div>
 	</header>
+	<script>
+		(function () {
+			if (window.__emoThemeToggle) return;
+			window.__emoThemeToggle = true;
+			document.addEventListener('click', function (e) {
+				var btn = e.target && e.target.closest ? e.target.closest('.theme-toggle') : null;
+				if (!btn) return;
+				var root = document.documentElement;
+				var current = root.getAttribute('data-theme');
+				if (!current) {
+					current = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				}
+				var next = current === 'dark' ? 'light' : 'dark';
+				root.setAttribute('data-theme', next);
+				try { localStorage.setItem('emo-theme', next); } catch (err) {}
+			});
+		})();
+		(function () {
+			if (window.__emoNavToggle) return;
+			window.__emoNavToggle = true;
+			function setOpen(open) {
+				var links = document.getElementById('site-nav-links');
+				var btn = document.querySelector('.nav-toggle');
+				if (!links || !btn) return;
+				links.classList.toggle('open', open);
+				btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+				btn.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+			}
+			document.addEventListener('click', function (e) {
+				var btn = e.target && e.target.closest ? e.target.closest('.nav-toggle') : null;
+				if (btn) {
+					setOpen(btn.getAttribute('aria-expanded') !== 'true');
+					return;
+				}
+				var links = document.getElementById('site-nav-links');
+				if (!links || !links.classList.contains('open')) return;
+				if (e.target.closest) {
+					if (!e.target.closest('.nav-links')) {
+						setOpen(false);
+					} else if (e.target.closest('a')) {
+						setOpen(false);
+					}
+				}
+			});
+			document.addEventListener('keydown', function (e) {
+				if (e.key === 'Escape') setOpen(false);
+			});
+			window.addEventListener('resize', function () {
+				if (window.innerWidth > 640) setOpen(false);
+			});
+		})();
+	</script>
 }
 
 // Footer renders the shared site footer.
@@ -29,6 +98,9 @@ templ Footer() {
 		<p class="footer-links">
 			<a href="https://github.com/emo-lang/emo" target="_blank" rel="noreferrer">github.com/emo-lang/emo</a>
 			<a href="https://github.com/emo-lang/emo/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT License</a>
+		</p>
+		<p class="footer-icp">
+			<a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">鲁ICP备2023024575号-26</a>
 		</p>
 	</footer>
 }

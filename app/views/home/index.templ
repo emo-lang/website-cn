@@ -5,73 +5,6 @@ import (
 	"github.com/emo-lang/website-cn/app/views/layouts"
 )
 
-const heroSample = `// 这是一行注释
-class User {
-  def init(age Int64) {
-    self.age = age
-  }
-
-  def adult?() Bool {
-    return self.age >= 18
-  }
-}
-
-const fuxi = User.new(age: 128)
-
-emo Company {
-	def can_hire?(u User) Bool {
-		return u.adult?()
-	}
-}
-
-const can_hire = Company.can_hire?(fuxi)
-var result = if can_hire { "能啊" } else { "肯定不行" }
-
-println("这人能要吗？${result}")
-`
-
-const concurrencySample = `// 三个进程, 一条消息链
-def feed(wh Pid, i Int64) Int64 {
-  if i > 3 {
-    wh <- "done"
-    return 0
-  }
-  wh <- (i, i)
-  return feed(wh, i + 1)
-}
-
-const rep = do reporter.run(0, self_pid())
-const wh = do warehouse.run(rep)
-feed(wh, 1)
-
-receive {
-  (who, handled) -> { println("处理了 ${handled} 个订单") }
-}`
-
-const interfaceSample = `// 接口属于调用方: 形状匹配即满足, 无需 implements
-interface Greeter {
-  def greet() String
-}
-
-class Machine {
-  def greet() String {
-    return "[beep] 你好"
-  }
-}
-
-class Friend {
-  def greet() String {
-    return "很高兴见到你"
-  }
-}
-
-def welcome(g Greeter) String {
-  if g.is(Machine) {
-    return "一台机器说: ${g.greet()}"
-  }
-  return "一位朋友说: ${g.greet()}"
-}`
-
 const uiSample = `// 没有模板语言 —— UI 就是普通的 Emo 代码
 page(title: "首页") {
   navbar() {
@@ -100,37 +33,38 @@ def kernel_main() {
   poke(uart_data_addr, status)
 }`
 
-templ Index() {
-	@layouts.Base("Emo — 语法简洁 · 显式定义 · 符合直觉的国产系统级编程语言", "Emo 是一门国产通用系统级编程语言：渐进式类型、Actor 并发、直接风格网络，可编译到原生可执行文件、WebAssembly、TypeScript、BEAM 虚拟机与裸机。") {
+templ Index(siteVersion string) {
+	@layouts.Base("Emo — 语法简洁 · 显式定义 · 符合直觉的国产系统级编程语言", "Emo 是一门国产通用系统级编程语言：渐进式类型、Actor 并发、直接风格网络，可编译到 c、OCaml、TypeScript、浏览器、WebAssembly、BEAM 虚拟机与裸机共七个目标。") {
 		<style>
 			.hero-question {
+				position: relative;
 				min-height: calc(100svh - 3.5rem);
 				display: flex;
-				flex-direction: column;
 				align-items: center;
 				justify-content: center;
-				gap: 3.5rem;
 				padding: 3rem 1.5rem;
 				text-align: center;
 			}
 			.hero-question .question {
-				margin: 0;
-				font-size: clamp(2.6rem, 9vw, 6.5rem);
+				margin: -6.4rem 0px 0px 0px;
+				font-size: clamp(1.7rem, 5.4vw, 3.8rem);
 				font-weight: 800;
 				line-height: 1.15;
 				letter-spacing: -0.03em;
 				text-wrap: balance;
 			}
-			.hero-question .question .emo {
-				display: inline-block;
-				padding: 0 0.18em;
-				margin: 0 0.08em;
-				border-radius: 0.14em;
-				background: var(--brand);
-				color: var(--brand-ink);
-				transform: rotate(-2deg);
+			.hero-question .question .line { display: block; white-space: nowrap; }
+			.hero-question .question .lang {
+				font-family: var(--mono);
+				font-weight: 700;
+				color: var(--brand-strong);
 			}
+			.hero-question .question .sep { color: var(--muted); font-weight: 400; }
 			.hero-question .scroll-hint {
+				position: absolute;
+				left: 50%;
+				bottom: 2rem;
+				transform: translateX(-50%);
 				display: inline-flex;
 				flex-direction: column;
 				align-items: center;
@@ -139,6 +73,7 @@ templ Index() {
 				font-size: 0.85rem;
 				font-weight: 600;
 				letter-spacing: 0.1em;
+				white-space: nowrap;
 			}
 			.hero-question .scroll-hint:hover { color: var(--text); text-decoration: none; }
 			.hero-question .scroll-hint svg { animation: nudge 1.8s ease-in-out infinite; }
@@ -157,7 +92,12 @@ templ Index() {
 				gap: 6rem;
 				max-width: 80rem;
 				margin: 0 auto;
-				padding: 4.5rem 1.5rem 5.5rem;
+				padding: 3rem 1.5rem;
+			}
+			@media (min-width: 960px) {
+				/* The intro is the second screen: when anchored to, it must fit the viewport whole,
+				   including the release note pinned to the bottom of the copy column. */
+				.hero { min-height: calc(100svh - 5rem); }
 			}
 			@media (max-width: 959px) {
 				.hero { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 3.5rem 1.5rem; }
@@ -202,6 +142,9 @@ templ Index() {
 			.hero-actions { margin-top: 2.25rem; display: flex; gap: 1.25rem; flex-wrap: wrap; }
 			.hero-code { width: 36rem; max-width: 100%; margin-left: auto; }
 			.hero-code .emo-code { max-height: 34rem; overflow-y: auto; scrollbar-width: thin; }
+			@media (min-width: 960px) {
+				.hero-code .emo-code { max-height: min(34rem, calc(100svh - 14rem)); }
+			}
 
 			.targets { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
 			.target-chip {
@@ -209,13 +152,53 @@ templ Index() {
 				padding: 0.5rem 1rem;
 				background: var(--surface); border: 1px solid var(--border); border-radius: 2rem;
 				font-size: 0.88rem; font-weight: 600; box-shadow: var(--shadow);
+				cursor: pointer;
+				transition: border-color 0.15s ease;
 			}
+			.target-chip:hover { border-color: var(--brand); }
 			.target-chip .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--brand); }
+			.target-chip .name { font-family: var(--mono); font-weight: 700; }
 			.target-chip small { color: var(--muted); font-weight: 400; }
 
 			.cta-band { text-align: center; }
 			.cta-band h2 { margin: 0 0 0.8rem; font-size: clamp(1.6rem, 3.5vw, 2.1rem); letter-spacing: -0.02em; }
 			.cta-band p { margin: 0 auto 2rem; max-width: 36rem; color: var(--muted); }
+			.install-cmd {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.9rem;
+				padding: 0.55rem 0.7rem 0.55rem 1.1rem;
+				max-width: 100%;
+				border: 1px solid var(--border);
+				border-radius: 0.6rem;
+				text-align: left;
+				font-size: 0.69rem;
+			}
+			.install-cmd code {
+				min-width: 0;
+				overflow-x: auto;
+				font-family: var(--mono);
+				font-size: 1em;
+				white-space: nowrap;
+				scrollbar-width: thin;
+				background: none !important;
+			}
+			.install-copy {
+				flex: none;
+				padding: 0.3rem 0.8rem;
+				border: 1px solid var(--border);
+				border-radius: 1rem;
+				background: transparent;
+				color: var(--text);
+				font-family: var(--mono);
+				font-size: 0.85em;
+				cursor: pointer;
+				transition: color 0.15s ease, border-color 0.15s ease;
+			}
+			.install-copy:hover { border-color: var(--brand); }
+			.install-copy.copied { color: var(--brand); border-color: var(--brand); }
+			.cta-band .install-cmd { margin: 0 auto 2rem; }
+			.hero .release-note .install-cmd { gap: 0.7rem; padding: 0.4rem 0.55rem 0.4rem 0.85rem; font-size: 0.6rem; }
 			.cta-band .hero-actions { justify-content: center; margin-top: 0; }
 			.eyebrow .badge {
 				display: inline-block;
@@ -233,7 +216,10 @@ templ Index() {
 
 		<main>
 			<section class="hero-question">
-				<h1 class="question">今天你 <span class="emo">Emo</span> 了没?</h1>
+				<h1 class="question">
+					<span class="line"><span class="lang">Go</span> 的简洁<span class="sep">、</span><span class="lang">C</span> 的速度</span>
+					<span class="line"><span class="lang">Ruby</span> 的优雅</span>
+				</h1>
 				<a class="scroll-hint" href="#intro">
 					向下滚动，认识 Emo
 					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -251,18 +237,17 @@ templ Index() {
 一门国产系统级编程语言。从原生可执行文件到 WebAssembly，
 						从 BEAM 虚拟机到裸机内核 —— 一门语言，贯通整个系统栈。
 					</p>
-						<div class="hero-actions">
-							<a class="button primary" href={ layouts.Href("/quickstart") }>快速上手</a>
-							<a class="button" href="https://github.com/emo-lang/emo" target="_blank" rel="noreferrer">GitHub 仓库</a>
-						</div>
 						<p class="release-note">
-							<span class="pill"><span class="dot"></span>当前版本：v1.0.0</span>
-							<span class="">冬至(2026)</span>
-							<span class="soft">「立冬，十月节。冬，终也，万物收藏也。」</span>
+							<span class="pill"><span class="dot"></span>当前版本：{ siteVersion }</span>
+							<span class="">「云中谁寄锦书来？雁字回时，月满西楼」</span>
+							<span class="install-cmd">
+								<code>curl -fsSL https://www.emo-lang.cn/cdn/install.sh | sh</code>
+								<button class="install-copy" type="button" data-copy="curl -fsSL https://www.emo-lang.cn/cdn/install.sh | sh" title="复制安装命令" aria-label="复制安装命令">复制</button>
+							</span>
 						</p>
 				</div>
 				<div class="hero-code">
-					@emocode.Terminal("main.emo", heroSample)
+					@emocode.RunnableTerminal("main.emo", heroSample, layouts.PublicURL("demo/hero.wasm"))
 				</div>
 			</section>
 
@@ -270,15 +255,17 @@ templ Index() {
 				<div class="container">
 					<p class="eyebrow">编译目标</p>
 					<div class="section-head">
-						<h2>一门语言，五个目标</h2>
-						<p>同一份 Emo 代码，可以编译到系统栈的每一层 —— 写应用、写服务、写前端，一直写到操作系统内核。</p>
+						<h2>一门语言，七个目标</h2>
+						<p>同一份 Emo 代码，可以编译到系统栈的每一层 —— 写应用、写服务、写前端，一直写到操作系统内核。默认目标是 <code>c</code>，产出一个单文件原生可执行文件。</p>
 					</div>
 					<div class="targets">
-						<span class="target-chip"><span class="dot"></span>原生可执行文件 <small>单文件，免安装</small></span>
-						<span class="target-chip"><span class="dot"></span>WebAssembly <small>浏览器与 WASI</small></span>
-						<span class="target-chip"><span class="dot"></span>TypeScript <small>编译到其他语言</small></span>
-						<span class="target-chip"><span class="dot"></span>BEAM 虚拟机 <small>Erlang 生态</small></span>
-						<span class="target-chip"><span class="dot"></span>RISC-V 裸机<small>运行于 QEMU</small></span>
+						<span class="target-chip"><span class="dot"></span><span class="name">c</span> <small>默认目标 · 单文件原生可执行文件</small></span>
+						<span class="target-chip"><span class="dot"></span><span class="name">ocaml</span> <small>生成 OCaml，链接 OCaml 运行时</small></span>
+						<span class="target-chip"><span class="dot"></span><span class="name">typescript</span> <small>单个 .ts 文件，Node 直接运行</small></span>
+						<span class="target-chip"><span class="dot"></span><span class="name">browser</span> <small>浏览器 DOM，script 标签即运行</small></span>
+						<span class="target-chip"><span class="dot"></span><span class="name">wasm</span> <small>WasmGC 模块 + 可读 .wat</small></span>
+						<span class="target-chip"><span class="dot"></span><span class="name">beam</span> <small>Core Erlang 到 .beam，Erlang 生态</small></span>
+						<span class="target-chip"><span class="dot"></span><span class="name">riscv64</span> <small>裸机 ELF，QEMU 或真实硬件</small></span>
 					</div>
 				</div>
 			</section>
@@ -346,13 +333,13 @@ templ Index() {
 							<li>未处理的错误只杀死出错的进程，监管策略交给库</li>
 						</ul>
 					</div>
-					@emocode.Terminal("pipeline.emo", concurrencySample)
+					@emocode.RunnableTerminal("pipeline.emo", concurrencySample, layouts.PublicURL("demo/pipeline.wasm"))
 				</div>
 			</section>
 
 			<section class="section" id="interfaces">
 				<div class="container split">
-					@emocode.Terminal("greeter.emo", interfaceSample)
+					@emocode.RunnableTerminal("greeter.emo", interfaceSample, layouts.PublicURL("demo/greeter.wasm"))
 					<div>
 						<p class="eyebrow">抽象</p>
 						<h3>结构化接口，零成本多态</h3>
@@ -410,14 +397,61 @@ templ Index() {
 			<section class="section" id="cta">
 				<div class="container cta-band">
 					<h2>现在就开始用 Emo</h2>
-					<p>开源、MIT 协议、由 OCaml 5 实现的参考编译器。读一遍语言漫游，十分钟看懂整门语言。</p>
+					<p>开源、MIT 协议、由 OCaml 5 实现的参考编译器。一行命令装好 —— macOS 与 Linux，自动放置到 PATH。</p>
+					<div class="install-cmd">
+						<code>curl -fsSL https://www.emo-lang.cn/cdn/install.sh | sh</code>
+						<button class="install-copy" type="button" data-copy="curl -fsSL https://www.emo-lang.cn/cdn/install.sh | sh" title="复制安装命令" aria-label="复制安装命令">复制</button>
+					</div>
 					<div class="hero-actions">
-						<a class="button primary" href={ layouts.Href("/features") }>语言特性</a>
+						<a class="button primary" href={ layouts.Href("/quickstart") }>快速上手</a>
 						<a class="button" href={ layouts.Href("/tour") }>语言漫游</a>
-						<a class="button" href="https://github.com/emo-lang/emo" target="_blank" rel="noreferrer">GitHub 仓库</a>
+						<a class="button" href={ layouts.Href("/features") }>重要特性</a>
 					</div>
 				</div>
 			</section>
+			<script>
+				(function () {
+					if (window.__emoInstallCopyInit) return;
+					window.__emoInstallCopyInit = true;
+
+					function legacyCopy(text) {
+						var ta = document.createElement('textarea');
+						ta.value = text;
+						ta.setAttribute('readonly', '');
+						ta.style.position = 'fixed';
+						ta.style.opacity = '0';
+						document.body.appendChild(ta);
+						ta.select();
+						try { document.execCommand('copy'); } catch (err) {}
+						document.body.removeChild(ta);
+					}
+
+					document.addEventListener('click', function (e) {
+						var btn = e.target && e.target.closest ? e.target.closest('.install-copy') : null;
+						if (!btn) return;
+						var text = btn.getAttribute('data-copy');
+						if (!text) return;
+						function done() {
+							btn.classList.add('copied');
+							btn.textContent = '已复制';
+							clearTimeout(btn.__emoInstallTimer);
+							btn.__emoInstallTimer = setTimeout(function () {
+								btn.classList.remove('copied');
+								btn.textContent = '复制';
+							}, 2000);
+						}
+						if (navigator.clipboard && navigator.clipboard.writeText) {
+							navigator.clipboard.writeText(text).then(
+								done,
+								function () { legacyCopy(text); done(); }
+							);
+						} else {
+							legacyCopy(text);
+							done();
+						}
+					});
+				})();
+			</script>
 		</main>
 
 		@layouts.Footer()

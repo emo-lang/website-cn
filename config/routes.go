@@ -1,6 +1,8 @@
 package config
 
 import (
+	"strings"
+
 	"github.com/gin-gonic/gin"
 
 	"github.com/emo-lang/website-cn/app/assets"
@@ -81,8 +83,31 @@ func assetRoutes(r *gin.Engine) {
 	if utils.AppConfig().IsLocal {
 		if dev := jsbuild.Default(); dev != nil {
 			r.GET("/assets/*path", gin.WrapH(dev.Handler()))
+			staticRoutes(r)
 			return
 		}
 	}
 	r.GET("/assets/*path", gin.WrapH(assets.Handler()))
+	staticRoutes(r)
+}
+
+// staticRoutes serves extra files from STATIC_PATH under STATIC_URL_PREFIX
+// (default "static"); /assets/ stays reserved for the embedded frontend bundle.
+func staticRoutes(r *gin.Engine) {
+	prefix := staticURLPrefix()
+	handler := gin.WrapH(assets.StaticHandler(
+		utils.GetEnvMulti("AIRWAY_STATIC_PATH", "STATIC_PATH"), prefix))
+	// HEAD answers beside GET: probe tools (curl -I, wget --spider) read
+	// headers only, and a 404 there reads as a missing download.
+	r.GET("/"+prefix+"/*path", handler)
+	r.HEAD("/"+prefix+"/*path", handler)
+}
+
+// staticURLPrefix returns the public path segment for STATIC_PATH files,
+// without surrounding slashes. It defaults to "static".
+func staticURLPrefix() string {
+	if prefix := strings.Trim(utils.GetEnvMulti("AIRWAY_STATIC_URL_PREFIX", "STATIC_URL_PREFIX"), "/"); prefix != "" {
+		return prefix
+	}
+	return "static"
 }
