@@ -64,7 +64,7 @@ func TestFeaturesActionRendersFeaturesPage(t *testing.T) {
 
 	w := serve(t, "/features", FeaturesAction)
 	assertBodyContains(t, w,
-		"<title>语言特性 — Emo</title>",
+		"<title>重要特性 — Emo</title>",
 		"目录树即模块树",
 		"渐进式",
 		"鲁ICP备2023024575号-26",
